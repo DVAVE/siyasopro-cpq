@@ -1,0 +1,38 @@
+{
+  "name": "siyasopro",
+  "version": "1.0.0",
+  "description": "Configure, Price, Quote (CPQ) platform for informal manufacturing sector",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && cd backend && npm install && cd ../frontend && npm install && cd ..",
+    "dev": "concurrently \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend && node scripts/build.js",
+    "start": "npm start --workspace=backend",
+    "test": "npm test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write \"**/*.{js,jsx,json,md}\""
+  },
+  "keywords": [
+    "cpq",
+    "configure",
+    "price",
+    "quote",
+    "manufacturing",
+    "zimbabwe",
+    "south-africa"
+  ],
+  "author": "SiyasoPro Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}
